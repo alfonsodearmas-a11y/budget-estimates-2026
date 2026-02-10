@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Estimates 2026 — Ministry of Public Utilities & Aviation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        bg: { primary: '#080d19', secondary: '#0d1220', card: '#111827', hover: '#1a2332', accent: '#1e293b' },
+        energy: '#f87171', water: '#60a5fa', aviation: '#22d3ee', maritime: '#4ade80',
+      },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #080d19; color: #c9d1d9; -webkit-font-smoothing: antialiased; }
+
+  /* Smooth animations */
+  .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.3); } 50% { box-shadow: 0 0 16px 4px rgba(99,102,241,0.15); } }
+
+  /* Tabular numbers for financial data */
+  .tabnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; letter-spacing: -0.01em; }
+
+  /* Card hover */
+  .card-hover { transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.2); }
+
+  /* Table styling */
+  .data-table { border-collapse: separate; border-spacing: 0; }
+  .data-table thead th { position: sticky; top: 0; z-index: 1; background: rgba(17,24,39,0.97); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(55,65,81,0.5); letter-spacing: 0.05em; }
+  .data-table tbody tr { transition: background 0.15s ease; }
+  .data-table tbody tr:hover { background: rgba(99,102,241,0.04); }
+  .data-table tbody tr:nth-child(even) { background: rgba(17,24,39,0.3); }
+  .data-table tbody tr:nth-child(even):hover { background: rgba(99,102,241,0.04); }
+
+  /* Tab pills */
+  .tab-pill { padding: 7px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; transition: all 0.2s ease;
+    white-space: nowrap; color: #6b7280; }
+  .tab-pill:hover { background: rgba(255,255,255,0.04); color: #9ca3af; }
+  .tab-pill.active { background: rgba(99,102,241,0.12); color: #c7d2fe; box-shadow: inset 0 0 0 1px rgba(99,102,241,0.25);
+    font-weight: 600; }
+
+  /* Print */
+  @media print {
+    body { background: white !important; color: black !important; }
+    .no-print { display: none !important; }
+    .print-card { background: white !important; border: 1px solid #ccc !important; }
+    .print-card * { color: black !important; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(55,65,81,0.6); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(75,85,99,0.8); }
+
+  /* Glass panels */
+  .glass-panel { background: rgba(17,24,39,0.92); backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2); }
+
+  /* Document viewer */
+  .doc-panel { position: fixed; top: 0; right: -55vw; width: 55vw; height: 100vh; z-index: 100;
+    background: rgba(13,18,30,0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid rgba(99,102,241,0.1); transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto; box-shadow: -20px 0 60px rgba(0,0,0,0.5); }
+  .doc-panel.open { right: 0; }
+  .doc-overlay { position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,0.5);
+    opacity: 0; pointer-events: none; transition: opacity 0.35s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .doc-overlay.open { opacity: 1; pointer-events: auto; }
+
+  /* Doc expand rows */
+  .doc-expand-row { display: none; }
+  .doc-expand-row.open { display: table-row; }
+
+  /* Badges */
+  .doc-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    font-size: 11px; border-radius: 8px; background: rgba(139,92,246,0.08);
+    color: #a78bfa; border: 1px solid rgba(139,92,246,0.15); cursor: pointer;
+    transition: all 0.2s ease; font-weight: 500; }
+  .doc-badge:hover { background: rgba(139,92,246,0.18); border-color: rgba(139,92,246,0.35); transform: translateY(-1px); }
+
+  /* Sector accent borders */
+  .accent-energy { border-left: 3px solid #f87171; }
+  .accent-water { border-left: 3px solid #60a5fa; }
+  .accent-aviation { border-left: 3px solid #22d3ee; }
+  .accent-maritime { border-left: 3px solid #4ade80; }
+
+  /* Search focus */
+  #searchInput:focus { box-shadow: 0 0 0 3px rgba(99,102,241,0.15), 0 0 20px rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.5); }
+
+  /* AI analysis panel */
+  .ai-panel { position: fixed; top: 0; right: -60vw; width: 60vw; height: 100vh; z-index: 100;
+    background: rgba(13,18,30,0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid rgba(99,102,241,0.12); transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto; box-shadow: -20px 0 60px rgba(0,0,0,0.5); }
+  .ai-panel.open { right: 0; }
+
+  /* AI badge on allocation rows */
+  .ai-badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px;
+    font-size: 10px; border-radius: 8px; background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
+    color: #a5b4fc; border: 1px solid rgba(99,102,241,0.15); cursor: pointer;
+    transition: all 0.2s ease; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ai-badge:hover { background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2));
+    border-color: rgba(99,102,241,0.4); transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99,102,241,0.2); }
+
+  /* AI markdown content — section blocks */
+  .ai-section { margin: 0 0 1px; padding: 1.25rem 1.5rem; background: rgba(17,24,39,0.35);
+    border-left: 3px solid rgba(99,102,241,0.3); }
+  .ai-section:first-child { border-radius: 12px 12px 0 0; }
+  .ai-section:last-child { border-radius: 0 0 12px 12px; margin-bottom: 0; }
+  .ai-section:only-child { border-radius: 12px; }
+  .ai-section.executive { background: rgba(99,102,241,0.06); border-left-color: #818cf8; }
+  .ai-section.numbers { border-left-color: #fbbf24; }
+  .ai-section.qa { border-left-color: #f87171; background: rgba(248,113,113,0.03); }
+
+  .ai-section-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #6366f1; margin-bottom: 0.65rem; display: flex;
+    align-items: center; gap: 6px; }
+  .ai-section.executive .ai-section-label { color: #818cf8; }
+  .ai-section.numbers .ai-section-label { color: #fbbf24; }
+  .ai-section.qa .ai-section-label { color: #f87171; }
+
+  .ai-content p { margin: 0.4rem 0; line-height: 1.75; color: #b8c0cc; font-size: 0.85rem; }
+  .ai-content ul, .ai-content ol { margin: 0.4rem 0; padding-left: 1.2rem; color: #b8c0cc; }
+  .ai-content li { margin: 0.3rem 0; line-height: 1.7; font-size: 0.85rem; }
+  .ai-content li::marker { color: #6366f1; }
+  .ai-content strong { color: #f3f4f6; font-weight: 600; }
+  .ai-content em { color: #c4b5fd; font-style: normal; font-weight: 500; }
+  .ai-content code { background: rgba(99,102,241,0.1); padding: 1px 6px; border-radius: 4px;
+    font-size: 0.78em; color: #a5b4fc; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .ai-content hr { display: none; }
+
+  /* AI tables */
+  .ai-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 0.5rem 0; }
+  .ai-table th { text-align: left; padding: 8px 12px; font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280;
+    border-bottom: 1px solid rgba(55,65,81,0.4); }
+  .ai-table td { padding: 7px 12px; color: #c9d1d9; border-bottom: 1px solid rgba(55,65,81,0.15);
+    font-variant-numeric: tabular-nums; }
+  .ai-table tr:last-child td { border-bottom: none; }
+  .ai-table td:not(:first-child), .ai-table th:not(:first-child) { text-align: right; }
+
+  /* Q&A pairs */
+  .ai-qa { margin: 0.6rem 0; }
+  .ai-qa-q { font-size: 0.82rem; font-weight: 600; color: #e5e7eb; margin-bottom: 0.35rem;
+    padding-left: 0; }
+  .ai-qa-a { font-size: 0.82rem; color: #9ca3af; line-height: 1.7; padding-left: 0; }
+
+  /* Money highlights */
+  .ai-money { color: #fbbf24; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ai-ref { font-size: 0.72em; color: #818cf8; font-weight: 500; opacity: 0.8; }
+
+  /* Floating Ask AI button */
+  .ask-ai-fab { position: fixed; bottom: 28px; right: 28px; z-index: 90; width: 54px; height: 54px;
+    border-radius: 16px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(99,102,241,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: none; }
+  .ask-ai-fab:hover { transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.5), inset 0 1px 0 rgba(255,255,255,0.15); }
+
+  /* Ask AI chat panel */
+  .ask-ai-panel { position: fixed; bottom: 94px; right: 28px; z-index: 91; width: 400px; max-height: 65vh;
+    background: rgba(13,18,30,0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(99,102,241,0.12); border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.06);
+    display: none; flex-direction: column; overflow: hidden;
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ask-ai-panel.open { display: flex; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Streaming cursor */
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  .ai-cursor { display: inline-block; width: 2px; height: 16px; background: #818cf8;
+    margin-left: 2px; vertical-align: text-bottom; animation: blink 1s ease-in-out infinite; border-radius: 1px; }
+
+  /* Loading shimmer */
+  .shimmer-bg { background: linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.06) 50%, transparent 100%);
+    background-size: 200% 100%; animation: shimmer 2s ease infinite; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .doc-panel { width: 92vw; right: -92vw; }
+    .ai-panel { width: 96vw; right: -96vw; }
+    .ask-ai-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+  }
+</style>
+</head>
+<body class="min-h-screen" style="background: #080d19;">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 no-print" style="background: rgba(8,13,25,0.85); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); border-bottom: 1px solid rgba(99,102,241,0.08);">
+  <div class="max-w-[1440px] mx-auto px-6 py-3.5">
+    <div class="flex items-center justify-between mb-2.5">
+      <div class="flex items-center gap-3.5 cursor-pointer group" onclick="navigate('overview')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center font-bold text-white text-xs shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow">BE</div>
+        <div>
+          <h1 class="text-[15px] font-bold text-white tracking-tight leading-tight">Budget Estimates 2026</h1>
+          <p class="text-[11px] text-gray-500 font-medium tracking-wide">Ministry of Public Utilities & Aviation</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleBriefing()" id="briefingBtn"
+          class="px-3.5 py-1.5 text-[11px] font-semibold rounded-lg border border-gray-700/40 text-gray-500 hover:text-white hover:border-indigo-500/30 hover:bg-indigo-500/5 transition-all tracking-wide uppercase">
+          Briefing Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb" class="flex items-center gap-1.5 text-[13px] mb-2.5">
+      <span class="text-indigo-400 cursor-pointer hover:text-indigo-300 font-medium transition-colors" onclick="navigate('overview')">Overview</span>
+    </div>
+
+    <!-- Search -->
+    <div class="relative">
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input id="searchInput" type="text"
+        class="w-full border rounded-xl pl-11 pr-4 py-3 text-[14px] text-white placeholder-gray-600 focus:outline-none transition-all"
+        style="background: rgba(8,13,25,0.6); border-color: rgba(55,65,81,0.4);"
+        placeholder="Search budget items, projects, agencies, documents..."
+        oninput="debounceSearch()" onkeydown="if(event.key==='Enter') doSearch()">
+      <div id="resultCount" class="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] text-gray-600 font-medium"></div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="max-w-[1440px] mx-auto px-6 py-6">
+  <div id="overviewView" class="fade-in">
+    <div id="grandTotal" class="mb-6"></div>
+    <div id="sectorCards" class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6"></div>
+    <div id="agencyQuickAccess" class="mb-6"></div>
+  </div>
+
+  <div id="sectorView" class="hidden fade-in"></div>
+  <div id="agencyView" class="hidden fade-in"></div>
+
+  <div id="searchView" class="hidden fade-in">
+    <div id="allocationsSection" class="mb-10"></div>
+    <div id="projectsSection" class="mb-10"></div>
+    <div id="indicatorsSection" class="mb-10"></div>
+    <div id="loansSection" class="mb-10"></div>
+    <div id="documentsSection" class="mb-10"></div>
+    <div id="rawPagesSection" class="mb-10"></div>
+  </div>
+
+  <div id="pageView" class="hidden fade-in"></div>
+</main>
+
+<!-- DOCUMENT VIEWER PANEL -->
+<div id="docOverlay" class="doc-overlay" onclick="closeDocPanel()"></div>
+<div id="docPanel" class="doc-panel">
+  <div class="sticky top-0 z-10 px-8 py-5" style="background: rgba(13,18,30,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(139,92,246,0.1);">
+    <div class="flex items-center justify-between">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span id="docPanelAgency" class="px-2.5 py-1 text-[10px] font-bold rounded-lg uppercase tracking-wider" style="background: rgba(139,92,246,0.12); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.18);"></span>
+          <span id="docPanelSections" class="text-[10px] text-gray-500 font-medium tracking-wide"></span>
+        </div>
+        <h3 id="docPanelTitle" class="text-[15px] font-bold text-white truncate leading-snug"></h3>
+      </div>
+      <button onclick="closeDocPanel()" class="ml-4 w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 transition-all flex-shrink-0">
+        <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="docPanelContent" class="px-8 py-6 space-y-4"></div>
+</div>
+
+<!-- AI ANALYSIS PANEL -->
+<div id="aiOverlay" class="doc-overlay" onclick="closeAIPanel()"></div>
+<div id="aiPanel" class="ai-panel">
+  <div class="sticky top-0 z-10 px-8 py-4" style="background: rgba(8,13,25,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(55,65,81,0.2);">
+    <div class="flex items-center justify-between">
+      <div class="min-w-0 flex-1">
+        <div class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+          Defence Brief &middot; <span id="aiPanelAgency" class="text-gray-500"></span>
+        </div>
+        <h3 id="aiPanelTitle" class="text-lg font-bold text-white truncate leading-snug"></h3>
+      </div>
+      <button onclick="closeAIPanel()" class="ml-4 w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 transition-all flex-shrink-0">
+        <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="aiPanelContent" class="px-6 py-5 ai-content"></div>
+  <!-- Follow-up input -->
+  <div id="aiFollowUp" class="sticky bottom-0 px-8 py-3.5 hidden" style="background: rgba(8,13,25,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(55,65,81,0.2);">
+    <div class="flex gap-2.5">
+      <input id="aiFollowUpInput" type="text" placeholder="Ask a follow-up..."
+        class="flex-1 px-4 py-2.5 text-[13px] border rounded-xl text-gray-200 placeholder-gray-600 focus:outline-none transition-all"
+        style="background: rgba(17,24,39,0.5); border-color: rgba(55,65,81,0.3);"
+        onfocus="this.style.borderColor='rgba(99,102,241,0.4)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.08)'"
+        onblur="this.style.borderColor='rgba(55,65,81,0.3)'; this.style.boxShadow='none'"
+        onkeydown="if(event.key==='Enter')sendAIFollowUp()">
+      <button onclick="sendAIFollowUp()" class="px-5 py-2.5 text-[12px] font-bold uppercase tracking-wider rounded-xl transition-all" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ASK AI BUTTON -->
+<button class="ask-ai-fab no-print" onclick="toggleAskAI()" title="Ask AI about the budget">
+  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+  </svg>
+</button>
+
+<!-- ASK AI CHAT PANEL -->
+<div id="askAIPanel" class="ask-ai-panel no-print">
+  <div class="px-5 py-3.5 flex items-center justify-between" style="border-bottom: 1px solid rgba(55,65,81,0.2);">
+    <div>
+      <div class="text-[13px] font-bold text-white">Budget AI</div>
+      <div class="text-[10px] text-gray-500 mt-0.5 tracking-wide">Ask anything about the 2026 Estimates</div>
+    </div>
+    <button onclick="toggleAskAI()" class="w-7 h-7 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 transition">
+      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="askAIMessages" class="flex-1 overflow-y-auto px-5 py-4 space-y-3 min-h-[180px] max-h-[48vh]">
+    <div class="text-[13px] text-gray-600 text-center py-10">Ask about any budget line, sector, or agency</div>
+  </div>
+  <div class="px-4 py-3" style="border-top: 1px solid rgba(55,65,81,0.2);">
+    <div class="flex gap-2">
+      <input id="askAIInput" type="text" placeholder="e.g. Why did GPL capex increase 40%?"
+        class="flex-1 px-3.5 py-2.5 text-[13px] border rounded-xl text-gray-200 placeholder-gray-600 focus:outline-none transition-all"
+        style="background: rgba(17,24,39,0.5); border-color: rgba(55,65,81,0.3);"
+        onfocus="this.style.borderColor='rgba(99,102,241,0.4)'"
+        onblur="this.style.borderColor='rgba(55,65,81,0.3)'"
+        onkeydown="if(event.key==='Enter')submitAskAI()">
+      <button onclick="submitAskAI()" class="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;">Ask</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ STATE ═══
+let currentView = 'overview';
+let navStack = [];
+let debounceTimer = null;
+let briefingMode = false;
+let summaryData = null;
+let aiAbortController = null;
+let currentAIContext = {}; // {agency_code, line_item, budget_2026}
+
+const SECTOR_COLORS = { energy: '#f87171', water: '#60a5fa', aviation: '#22d3ee', maritime: '#4ade80' };
+const SECTOR_LABELS = { energy: 'Energy', water: 'Water', aviation: 'Aviation', maritime: 'Maritime' };
+const SECTOR_ICONS = {
+  energy: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+  water: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c-4 6-7 9-7 13a7 7 0 1014 0c0-4-3-7-7-13z"/></svg>`,
+  aviation: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19V5m0 0l-3 3m3-3l3 3M5 12h14"/></svg>`,
+  maritime: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17h18M3 17l2-7h14l2 7M7 10V7a5 5 0 0110 0v3"/></svg>`,
+};
+
+const AGENCY_SECTOR_MAP = {
+  'GPL': 'energy', 'HECI': 'energy', 'KUI': 'energy', 'LINMINE': 'energy',
+  'LPC': 'energy', 'MABARUMA': 'energy', 'MAHDIA': 'energy', 'MORUCA': 'energy',
+  'MRIDGE': 'energy', 'PKAITUMA': 'energy',
+  'GWI': 'water',
+  'CJIA': 'aviation', 'GCAA': 'aviation', 'AIRSTRIPS': 'aviation',
+  'MARAD': 'maritime',
+};
+
+const KEY_AGENCIES = [
+  { code: 'GPL', name: 'Guyana Power & Light', sector: 'energy' },
+  { code: 'GWI', name: 'Guyana Water Inc.', sector: 'water' },
+  { code: 'CJIA', name: 'Cheddi Jagan Airport', sector: 'aviation' },
+  { code: 'GCAA', name: 'Civil Aviation Authority', sector: 'aviation' },
+  { code: 'MARAD', name: 'Maritime Admin Dept', sector: 'maritime' },
+  { code: 'HECI', name: 'Hinterland Electrification', sector: 'energy' },
+];
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded', () => loadOverview());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const aiPanel = document.getElementById('aiPanel');
+    if (aiPanel && aiPanel.classList.contains('open')) { closeAIPanel(); e.preventDefault(); return; }
+    const panel = document.getElementById('docPanel');
+    if (panel && panel.classList.contains('open')) { closeDocPanel(); e.preventDefault(); return; }
+    const askPanel = document.getElementById('askAIPanel');
+    if (askPanel && askPanel.classList.contains('open')) { toggleAskAI(); e.preventDefault(); }
+  }
+});
+
+// ═══ NAVIGATION ═══
+function navigate(view, params = {}) {
+  currentView = view;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('resultCount').textContent = '';
+  ['overviewView','sectorView','agencyView','searchView','pageView'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+
+  switch(view) {
+    case 'overview':
+      navStack = [];
+      document.getElementById('overviewView').classList.remove('hidden');
+      loadOverview();
+      break;
+    case 'sector':
+      navStack = [{ view: 'sector', label: SECTOR_LABELS[params.sector] || params.sector, params }];
+      document.getElementById('sectorView').classList.remove('hidden');
+      loadSectorDetail(params.sector);
+      break;
+    case 'agency':
+      if (params.fromSector && (!navStack.length || navStack[0].view !== 'sector')) {
+        navStack = [{ view: 'sector', label: SECTOR_LABELS[params.fromSector] || params.fromSector, params: { sector: params.fromSector } }];
+      }
+      navStack = navStack.filter(n => n.view !== 'agency');
+      navStack.push({ view: 'agency', label: params.code, params });
+      document.getElementById('agencyView').classList.remove('hidden');
+      loadAgencyDetail(params.code);
+      break;
+    case 'page':
+      navStack.push({ view: 'page', label: `V${params.volume}p${params.page}`, params });
+      document.getElementById('pageView').classList.remove('hidden');
+      loadRawPage(params.volume, params.page);
+      break;
+  }
+  updateBreadcrumb();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateBreadcrumb() {
+  const el = document.getElementById('breadcrumb');
+  let html = `<span class="text-indigo-400 cursor-pointer hover:underline font-medium" onclick="navigate('overview')">Overview</span>`;
+  navStack.forEach((item, idx) => {
+    const color = item.view === 'sector' ? (SECTOR_COLORS[item.params.sector] || '#6b7280') : '#93c5fd';
+    html += `<svg class="w-4 h-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+    if (idx < navStack.length - 1) {
+      html += `<span class="cursor-pointer hover:underline font-medium" style="color:${color}" onclick="navigate('${item.view}', ${JSON.stringify(item.params).replace(/"/g, '&quot;')})">${item.label}</span>`;
+    } else {
+      html += `<span class="font-bold text-white">${item.label}</span>`;
+    }
+  });
+  el.innerHTML = html;
+}
+
+// ═══ SEARCH ═══
+function debounceSearch() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(doSearch, 300);
+}
+
+async function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) { if (currentView === 'search') navigate('overview'); return; }
+  try {
+    const res = await fetch(`/api/search?${new URLSearchParams({ q })}`);
+    const data = await res.json();
+    showSearchResults(data, q);
+  } catch (e) { console.error(e); }
+}
+
+function showSearchResults(data, query) {
+  ['overviewView','sectorView','agencyView','pageView'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.getElementById('searchView').classList.remove('hidden');
+  currentView = 'search';
+  navStack = [{ view: 'search', label: `"${query}"`, params: {} }];
+  updateBreadcrumb();
+
+  const total = data.total_results || 0;
+  document.getElementById('resultCount').textContent = total > 0 ? `${total} results` : 'No results';
+
+  renderAllocations(data.allocations || []);
+  renderProjects(data.projects || []);
+  renderIndicators(data.indicators || []);
+  renderLoans(data.loans || []);
+  renderDocuments(data.documents || []);
+  renderRawPages(data.raw_pages || []);
+}
+
+// ═══ HELPERS ═══
+function sectorDot(sector) {
+  const c = SECTOR_COLORS[sector] || '#6b7280';
+  return `<span class="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${c}"></span>`;
+}
+
+function sectorBadge(sector, clickable = true) {
+  const c = SECTOR_COLORS[sector] || '#6b7280';
+  const l = SECTOR_LABELS[sector] || sector;
+  const click = clickable ? `onclick="navigate('sector', {sector:'${sector}'})" class="cursor-pointer hover:opacity-80"` : '';
+  return `<span ${click} style="background:${c}15;color:${c};border:1px solid ${c}30" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full inline-block tracking-wide">${l.toUpperCase()}</span>`;
+}
+
+function agencyLink(code, name, sector) {
+  const s = sector || AGENCY_SECTOR_MAP[code] || '';
+  const c = SECTOR_COLORS[s] || '#93c5fd';
+  return `<span class="font-semibold cursor-pointer hover:underline" style="color:${c}" onclick="navigate('agency', {code:'${code}', fromSector:'${s}'})">${name || code}</span>`;
+}
+
+function fmtAmt(val) {
+  if (!val || val === 0) return '<span class="text-gray-700">—</span>';
+  const sign = val < 0 ? '-' : '';
+  const v = Math.abs(val);
+  if (v >= 1000000) return `${sign}G$${(v/1000000).toFixed(2)}B`;
+  if (v >= 1000) return `${sign}G$${(v/1000).toFixed(2)}M`;
+  return `${sign}G$${v.toFixed(0)}K`;
+}
+
+function changeTag(budget2026, revised2025) {
+  if (!revised2025 || !budget2026 || revised2025 === 0) return '';
+  const pct = ((budget2026 - revised2025) / revised2025 * 100).toFixed(0);
+  const cls = Number(pct) >= 0 ? 'text-emerald-400' : 'text-red-400';
+  const arrow = Number(pct) >= 0 ? '&#9650;' : '&#9660;';
+  return `<span class="ml-2 text-[11px] font-medium ${cls}">${arrow} ${Math.abs(pct)}%</span>`;
+}
+
+function sectionHeader(title, count, extra = '') {
+  return `<div class="flex items-center justify-between mb-5">
+    <div class="flex items-center gap-2.5">
+      <h3 class="text-base font-bold text-white">${title}</h3>
+      ${count !== null ? `<span class="text-[10px] font-semibold text-gray-500 px-2.5 py-0.5 rounded-md tracking-wide" style="background: rgba(55,65,81,0.3);">${count}</span>` : ''}
+    </div>
+    ${extra}
+  </div>`;
+}
+
+// ═══ OVERVIEW ═══
+async function loadOverview() {
+  if (summaryData) { renderOverview(summaryData); return; }
+  try {
+    const res = await fetch('/api/summary');
+    summaryData = await res.json();
+    renderOverview(summaryData);
+  } catch(e) { console.error(e); }
+}
+
+function renderOverview(data) {
+  // ── Grand total: single clean headline ──
+  document.getElementById('grandTotal').innerHTML = `
+    <div class="text-center py-8">
+      <div class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3">Ministry of Public Utilities & Aviation — 2026 Budget</div>
+      <div class="text-5xl font-extrabold text-white tabnum mb-2">${data.grand_total_fmt}</div>
+      <div class="text-sm text-gray-500">across 4 sectors &middot; 15 agencies</div>
+    </div>`;
+
+  // ── Sector cards: clean, just the key number ──
+  const cardsEl = document.getElementById('sectorCards');
+  let html = '';
+  data.sectors.forEach(s => {
+    html += `<div class="rounded-2xl p-5 card-hover accent-${s.sector}" style="background: rgba(17,24,39,0.5); border: 1px solid rgba(55,65,81,0.3);" onclick="navigate('sector', {sector:'${s.sector}'})">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${s.color}12;color:${s.color}">
+          ${SECTOR_ICONS[s.sector] || ''}
+        </div>
+        <div class="text-sm font-bold text-white">${s.label}</div>
+      </div>
+      <div class="text-2xl font-extrabold text-white tabnum mb-1">${s.total_fmt}</div>
+      <div class="flex gap-4 text-[11px] text-gray-500">
+        <span class="tabnum">Current <span class="text-gray-400">${s.current_fmt}</span></span>
+        <span class="tabnum">Capital <span class="text-yellow-400/70">${s.capital_fmt}</span></span>
+      </div>
+    </div>`;
+  });
+  cardsEl.innerHTML = html;
+
+  // ── Agencies: compact row, not cards ──
+  document.getElementById('agencyQuickAccess').innerHTML = `
+    <div class="flex items-center justify-between mb-3 cursor-pointer" onclick="document.getElementById('agencyGrid').classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')">
+      <span class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Key Agencies</span>
+      <svg class="w-4 h-4 text-gray-600 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+    <div id="agencyGrid" class="hidden grid grid-cols-3 md:grid-cols-6 gap-2">
+      ${KEY_AGENCIES.map(a => {
+        const c = SECTOR_COLORS[a.sector];
+        return `<div class="rounded-lg px-3 py-2.5 cursor-pointer hover:bg-white/[0.03] transition" style="border: 1px solid rgba(55,65,81,0.2);" onclick="navigate('agency', {code:'${a.code}', fromSector:'${a.sector}'})">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${c}"></span>
+            <span class="text-[12px] font-bold text-white">${a.code}</span>
+          </div>
+          <div class="text-[10px] text-gray-500 mt-0.5 ml-4">${a.name}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+// ═══ SECTOR DETAIL ═══
+async function loadSectorDetail(sector) {
+  const el = document.getElementById('sectorView');
+  el.innerHTML = `<div class="text-center py-16 text-gray-600">Loading ${SECTOR_LABELS[sector]} data...</div>`;
+  try {
+    const res = await fetch(`/api/sector/${sector}`);
+    renderSectorDetail(await res.json());
+  } catch(e) {
+    el.innerHTML = `<div class="text-center py-16 text-red-400">Error loading sector data</div>`;
+  }
+}
+
+function renderSectorDetail(data) {
+  const el = document.getElementById('sectorView');
+  const c = data.color;
+  const sector = data.sector;
+  let html = '';
+
+  // Header
+  html += `<div class="flex items-center gap-5 mb-8">
+    <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:${c}15;color:${c}">
+      ${SECTOR_ICONS[sector] || ''}
+    </div>
+    <div>
+      <h2 class="text-2xl font-extrabold text-white">${data.label}</h2>
+      <div class="text-sm text-gray-500 font-medium mt-0.5">Programme ${data.programme_number} — Ministry of Public Utilities & Aviation</div>
+    </div>
+  </div>`;
+
+  // Summary — inline, compact
+  html += `<div class="flex items-baseline gap-6 mb-6 text-sm text-gray-500">
+    <span class="tabnum">Total <span class="text-xl font-extrabold text-white">${data.total_fmt}</span></span>
+    <span class="tabnum">Current <span class="font-bold" style="color:${c}">${data.current_fmt}</span></span>
+    <span class="tabnum">Capital <span class="font-bold text-yellow-400">${data.capital_fmt}</span></span>
+    ${data.agencies && data.agencies.length > 0 ? `<span class="text-gray-600">&middot;</span>
+    <span>${data.agencies.length} agencies</span>` : ''}
+  </div>`;
+
+  // Agencies — inline chips, not a grid of cards
+  if (data.agencies && data.agencies.length > 0) {
+    html += `<div class="flex flex-wrap gap-2 mb-6">`;
+    data.agencies.forEach(a => {
+      html += `<span class="px-3 py-1.5 text-[12px] font-semibold rounded-lg cursor-pointer transition hover:bg-white/[0.04]" style="color:${c}; border: 1px solid ${c}20; background: ${c}08;" onclick="navigate('agency', {code:'${a.agency_code}', fromSector:'${sector}'})">${a.agency_code}</span>`;
+    });
+    html += `</div>`;
+  }
+
+  // Tabs
+  html += `<div class="flex gap-1.5 mb-5 rounded-xl p-1 inline-flex" style="background: rgba(8,13,25,0.6); border: 1px solid rgba(55,65,81,0.2);" id="sectorTabs">
+    <button class="tab-pill active" data-tab="allocs" onclick="switchSectorTab('allocs','${c}')">
+      Allocations <span class="text-gray-500 ml-1">${data.allocations.length}</span>
+    </button>
+    <button class="tab-pill" data-tab="projects" onclick="switchSectorTab('projects','${c}')">
+      Projects <span class="text-gray-500 ml-1">${data.projects.length}</span>
+    </button>
+    <button class="tab-pill" data-tab="indicators" onclick="switchSectorTab('indicators','${c}')">
+      Indicators <span class="text-gray-500 ml-1">${data.indicators.length}</span>
+    </button>
+  </div>`;
+
+  html += `<div id="sectorTab_allocs">${buildAllocationsTable(data.allocations, sector)}</div>`;
+  html += `<div id="sectorTab_projects" class="hidden">${buildProjectCards(data.projects, sector)}</div>`;
+  html += `<div id="sectorTab_indicators" class="hidden">${buildIndicatorsTable(data.indicators)}</div>`;
+
+  el.innerHTML = html;
+}
+
+function switchSectorTab(tab) {
+  ['allocs','projects','indicators'].forEach(t => {
+    const tabEl = document.getElementById(`sectorTab_${t}`);
+    if (tabEl) tabEl.classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('#sectorTabs .tab-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+}
+
+// ═══ AGENCY DETAIL ═══
+async function loadAgencyDetail(code) {
+  const el = document.getElementById('agencyView');
+  el.innerHTML = `<div class="text-center py-16 text-gray-600">Loading ${code} data...</div>`;
+  try {
+    const res = await fetch(`/api/agency/${code}`);
+    renderAgencyDetail(await res.json(), code);
+  } catch(e) {
+    el.innerHTML = `<div class="text-center py-16 text-red-400">Error loading agency data</div>`;
+  }
+}
+
+function renderAgencyDetail(data, code) {
+  const el = document.getElementById('agencyView');
+  const sector = AGENCY_SECTOR_MAP[code] || '';
+  const c = SECTOR_COLORS[sector] || '#93c5fd';
+  const agency = data.agency || {};
+  const gpl = data.gpl_detail || null;
+  let html = '';
+
+  // Header
+  html += `<div class="flex items-center gap-5 mb-8">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-extrabold" style="background:${c}15;color:${c}">${code.substring(0,2)}</div>
+    <div class="flex-1">
+      <h2 class="text-2xl font-extrabold text-white">${agency.agency_name || code}</h2>
+      <div class="flex items-center gap-4 mt-2">
+        ${sector ? sectorBadge(sector) : ''}
+        ${agency.programme_number ? `<span class="text-sm text-gray-500 font-medium">Programme ${agency.programme_number}</span>` : ''}
+      </div>
+      ${agency.description ? `<p class="text-sm text-gray-400 mt-3 max-w-3xl leading-relaxed">${agency.description}</p>` : ''}
+    </div>
+  </div>`;
+
+  // Stats
+  const totalAlloc = data.allocations.find(a => a.expenditure_type === 'total');
+  const currentAlloc = data.allocations.find(a => a.expenditure_type === 'current');
+  const capitalAlloc = data.allocations.find(a => a.expenditure_type === 'capital');
+
+  if (totalAlloc || currentAlloc || capitalAlloc) {
+    html += `<div class="grid grid-cols-3 gap-4 mb-8">`;
+    if (totalAlloc) {
+      html += `<div class="rounded-2xl p-5" style="background: rgba(17,24,39,0.5); border: 1px solid rgba(55,65,81,0.3);">
+        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Total 2026</div>
+        <div class="text-2xl font-extrabold text-white tabnum">${totalAlloc.budget_2026_fmt || fmtAmt(totalAlloc.budget_2026)}</div>
+        ${changeTag(totalAlloc.budget_2026, totalAlloc.revised_2025)}
+      </div>`;
+    }
+    if (currentAlloc) {
+      html += `<div class="rounded-2xl p-5" style="background: rgba(17,24,39,0.5); border: 1px solid rgba(55,65,81,0.3);">
+        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Current Expenditure</div>
+        <div class="text-xl font-bold tabnum" style="color:${c}">${currentAlloc.budget_2026_fmt || fmtAmt(currentAlloc.budget_2026)}</div>
+      </div>`;
+    }
+    if (capitalAlloc) {
+      html += `<div class="rounded-2xl p-5" style="background: rgba(17,24,39,0.5); border: 1px solid rgba(55,65,81,0.3);">
+        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Capital Expenditure</div>
+        <div class="text-xl font-bold text-yellow-400 tabnum">${capitalAlloc.budget_2026_fmt || fmtAmt(capitalAlloc.budget_2026)}</div>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+
+  // Tabs
+  const ALL_TABS = [];
+  ALL_TABS.push({id:'allocs', label:'Allocations', count: data.allocations.length});
+  if (gpl) {
+    ALL_TABS.push({id:'capex_proj', label:'Capital Projects', count: gpl.capital_projects.length});
+    ALL_TABS.push({id:'pnl', label:'Profit & Loss', count: gpl.pnl_detailed.length});
+    ALL_TABS.push({id:'cashbudget', label:'Cash Budget', count: gpl.cash_budget.length});
+    ALL_TABS.push({id:'balsheet', label:'Balance Sheet', count: gpl.balance_sheet.length});
+    ALL_TABS.push({id:'employment', label:'Employment', count: gpl.employment.length});
+    ALL_TABS.push({id:'generation', label:'Generation', count: gpl.generation.length});
+    ALL_TABS.push({id:'admin', label:'Admin Expenses', count: gpl.admin_expenses.length});
+  }
+  if (data.projects.length) ALL_TABS.push({id:'projects', label:'Vol.3 Projects', count: data.projects.length});
+  if (data.indicators.length) ALL_TABS.push({id:'indicators', label:'KPIs', count: data.indicators.length});
+  if (data.documents.length) ALL_TABS.push({id:'docs', label:'Documents', count: data.documents.length});
+  if (data.loans.length) ALL_TABS.push({id:'loans', label:'Loans', count: data.loans.length});
+
+  html += `<div class="flex gap-1.5 mb-6 overflow-x-auto rounded-xl p-1" style="background: rgba(8,13,25,0.6); border: 1px solid rgba(55,65,81,0.2);" id="agencyTabs">`;
+  ALL_TABS.forEach((t, idx) => {
+    html += `<button class="tab-pill ${idx===0?'active':''}" data-tab="${t.id}" onclick="switchAgencyTab('${t.id}','${c}')">
+      ${t.label} <span class="text-gray-500 ml-1">${t.count}</span>
+    </button>`;
+  });
+  html += `</div>`;
+
+  // Tab content
+  html += `<div id="agencyTab_allocs">${buildAllocationsTable(data.allocations, sector, false)}</div>`;
+
+  if (gpl) {
+    html += `<div id="agencyTab_capex_proj" class="hidden">${buildGPLCapexProjects(gpl.capital_projects)}</div>`;
+    html += `<div id="agencyTab_pnl" class="hidden">${buildGPLFinancialTable(gpl.pnl_detailed, 'Statement of Comprehensive Income', ['budget_2026','projection_2025','actual_2024'])}</div>`;
+    html += `<div id="agencyTab_cashbudget" class="hidden">${buildGPLFinancialTable(gpl.cash_budget, 'Cash Budget Summary', ['budget_2026','projection_2025','actual_2024'])}</div>`;
+    html += `<div id="agencyTab_balsheet" class="hidden">${buildGPLFinancialTable(gpl.balance_sheet, 'Statement of Financial Position', ['budget_2026','projection_2025','actual_2024'])}</div>`;
+    html += `<div id="agencyTab_employment" class="hidden">${buildGPLEmployment(gpl.employment)}</div>`;
+    html += `<div id="agencyTab_generation" class="hidden">${buildGPLGeneration(gpl.generation)}</div>`;
+    html += `<div id="agencyTab_admin" class="hidden">${buildGPLAdmin(gpl.admin_expenses)}</div>`;
+  }
+
+  html += `<div id="agencyTab_projects" class="hidden">${buildProjectCards(data.projects, sector)}</div>`;
+  html += `<div id="agencyTab_indicators" class="hidden">${buildIndicatorsTable(data.indicators)}</div>`;
+  html += `<div id="agencyTab_docs" class="hidden">${buildDocumentsPanel(data.documents)}</div>`;
+  html += `<div id="agencyTab_loans" class="hidden">${buildLoansTable(data.loans)}</div>`;
+
+  el.innerHTML = html;
+}
+
+function switchAgencyTab(tab) {
+  document.querySelectorAll('[id^="agencyTab_"]').forEach(el => el.classList.add('hidden'));
+  const active = document.getElementById(`agencyTab_${tab}`);
+  if (active) active.classList.remove('hidden');
+  document.querySelectorAll('#agencyTabs .tab-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+}
+
+// ═══ GPL DISAGGREGATED BUILDERS ═══
+
+function buildGPLCapexProjects(projects) {
+  if (!projects.length) return '<div class="text-sm text-gray-600 py-8">No capital projects</div>';
+
+  const rollovers = projects.filter(p => p.is_rollover);
+  const newProjs = projects.filter(p => !p.is_rollover);
+
+  let html = sectionHeader('GPL Capital Projects', `${projects.length} projects`,
+    `<div class="text-sm text-gray-500 tabnum">Total Budget: <span class="text-yellow-400 font-bold">G$66.18B</span></div>`);
+
+  // Status summary
+  const statuses = {};
+  projects.forEach(p => { statuses[p.tender_status || 'Unknown'] = (statuses[p.tender_status || 'Unknown'] || 0) + 1; });
+  html += `<div class="flex flex-wrap gap-2 mb-6">`;
+  Object.entries(statuses).forEach(([s, n]) => {
+    const clr = s.includes('Awarded') ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                s.includes('Evaluation') ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20' :
+                s.includes('Advertised') ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
+                'bg-gray-500/10 text-gray-400 border-gray-500/20';
+    html += `<span class="px-3 py-1.5 text-[12px] font-semibold rounded-lg border ${clr}">${s}: ${n}</span>`;
+  });
+  html += `</div>`;
+
+  if (rollovers.length) {
+    html += `<div class="mb-3 flex items-center gap-3">
+      <div class="text-sm font-bold text-gray-300">Rollover Projects</div>
+      <span class="text-xs text-gray-600 font-medium">${rollovers.length} items</span>
+    </div>`;
+    html += buildGPLProjectCards(rollovers);
+  }
+  if (newProjs.length) {
+    html += `<div class="mt-8 mb-3 flex items-center gap-3">
+      <div class="text-sm font-bold text-gray-300">New Projects</div>
+      <span class="text-xs text-gray-600 font-medium">${newProjs.length} items</span>
+    </div>`;
+    html += buildGPLProjectCards(newProjs);
+  }
+  return html;
+}
+
+function buildGPLProjectCards(projects) {
+  let html = `<div class="space-y-3">`;
+  projects.forEach(p => {
+    const statusColor = (p.tender_status || '').includes('Awarded') ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' :
+                         (p.tender_status || '').includes('Evaluation') ? 'text-yellow-400 bg-yellow-500/10 border border-yellow-500/20' :
+                         'text-blue-400 bg-blue-500/10 border border-blue-500/20';
+
+    html += `<div class="bg-bg-card rounded-xl border border-gray-700/40 overflow-hidden">
+      <div class="px-5 py-4 cursor-pointer hover:bg-bg-hover/60 transition" onclick="this.nextElementSibling.classList.toggle('hidden')">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0 flex-1">
+            <span class="text-sm font-mono text-gray-600 w-8 shrink-0 text-right">#${p.project_number}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[15px] font-semibold text-white">${p.project_name || 'Unnamed'}</div>
+              ${p.contractor ? `<div class="text-sm text-gray-400 mt-0.5">${p.contractor}</div>` : '<div class="text-sm text-gray-600 mt-0.5 italic">No contractor assigned</div>'}
+            </div>
+          </div>
+          <div class="flex items-center gap-4 shrink-0">
+            <span class="px-3 py-1 text-[11px] font-semibold rounded-lg ${statusColor}">${p.tender_status || '—'}</span>
+            <div class="text-right min-w-[120px]">
+              <div class="text-base font-bold text-yellow-400 tabnum">${p.project_cost_usd_fmt}</div>
+              <div class="text-[11px] text-gray-500 tabnum">${p.project_cost_gyd_fmt}</div>
+            </div>
+            <svg class="w-5 h-5 text-gray-600 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hidden border-t border-gray-700/30 px-5 py-4 bg-bg-hover/30">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${p.scope ? `<div><div class="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1">Scope</div><div class="text-sm text-gray-300 leading-relaxed">${p.scope}</div></div>` : ''}
+          ${p.purpose ? `<div><div class="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1">Purpose</div><div class="text-sm text-gray-300 leading-relaxed">${p.purpose}</div></div>` : ''}
+          ${p.benefits ? `<div><div class="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1">Benefits</div><div class="text-sm text-gray-300 leading-relaxed">${p.benefits}</div></div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildGPLFinancialTable(items, title, cols) {
+  if (!items.length) return '';
+
+  const colLabels = {
+    'budget_2026': 'Budget 2026',
+    'projection_2025': 'Projection 2025',
+    'budget_2025': 'Budget 2025',
+    'actual_2024': 'Actual 2024',
+  };
+
+  let html = sectionHeader(title, `${items.length} items`);
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5 w-[140px]">Category</th>
+      <th class="text-left py-4 px-4">Line Item</th>
+      ${cols.map(c => `<th class="text-right py-4 px-5 ${c === 'budget_2026' ? 'text-yellow-400' : ''}">${colLabels[c]}</th>`).join('')}
+    </tr></thead><tbody>`;
+
+  let lastCat = '';
+  items.forEach(r => {
+    const isNewCat = r.category !== lastCat;
+    lastCat = r.category;
+    const isTotal = /total|profit|loss|surplus|deficit|net/i.test(r.line_item);
+    const rowCls = isTotal ? 'font-bold !bg-bg-accent' : '';
+
+    html += `<tr class="${rowCls}">
+      <td class="py-3 px-5 text-[12px] text-gray-500 font-medium align-top">${isNewCat ? r.category : ''}</td>
+      <td class="py-3 px-4 text-sm ${isTotal ? 'text-white' : 'text-gray-200'}">${r.line_item}</td>`;
+    cols.forEach(c => {
+      const val = r[c];
+      const fmt = r[`${c}_fmt`] || '—';
+      const neg = val && val < 0;
+      const clr = c === 'budget_2026'
+        ? (neg ? 'text-red-400 font-bold' : 'text-yellow-400 font-bold')
+        : (neg ? 'text-red-400' : 'text-gray-400');
+      html += `<td class="py-3 px-5 text-right text-sm tabnum ${clr}">${fmt}</td>`;
+    });
+    html += `</tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function buildGPLEmployment(items) {
+  if (!items.length) return '';
+
+  let html = sectionHeader('Employment Cost Breakdown', 'G$8.81B Total');
+
+  const nonTotal = items.filter(i => i.cost_item !== 'Total Employment Cost');
+  const maxVal = Math.max(...nonTotal.map(i => i.budget_2026 || 0));
+
+  html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">`;
+
+  // Bar chart side
+  html += `<div class="space-y-3">`;
+  nonTotal.forEach(r => {
+    const pct = maxVal ? ((r.budget_2026 || 0) / maxVal * 100) : 0;
+    const varPct = r.variance && r.estimate_2025 ? ((r.variance / r.estimate_2025) * 100).toFixed(0) : null;
+    const varColor = r.variance > 0 ? 'text-red-400' : 'text-emerald-400';
+
+    html += `<div class="bg-bg-card rounded-xl p-4 border border-gray-700/40">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-semibold text-white">${r.cost_item}</span>
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-bold text-yellow-400 tabnum">${r.budget_2026_fmt}</span>
+          ${varPct !== null ? `<span class="text-[11px] font-medium ${varColor}">${r.variance > 0 ? '+' : ''}${varPct}%</span>` : ''}
+        </div>
+      </div>
+      <div class="w-full bg-gray-800/60 rounded-full h-2">
+        <div class="bg-gradient-to-r from-red-500 to-red-400 h-2 rounded-full transition-all" style="width:${pct}%"></div>
+      </div>
+      <div class="flex justify-between mt-2 text-[11px] text-gray-500 font-medium">
+        <span>${r.pct_of_total || 0}% of total</span>
+        <span class="tabnum">2025 Est: ${r.estimate_2025_fmt}</span>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  // Table side
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5">Cost Item</th>
+      <th class="text-right py-4 px-4 text-yellow-400">Budget 2026</th>
+      <th class="text-right py-4 px-4">Estimate 2025</th>
+      <th class="text-right py-4 px-4">Variance</th>
+      <th class="text-right py-4 px-5">%</th>
+    </tr></thead><tbody>`;
+
+  items.forEach(r => {
+    const isTotal = r.cost_item.includes('Total');
+    const cls = isTotal ? 'font-bold !bg-bg-accent' : '';
+    const varColor = (r.variance || 0) > 0 ? 'text-red-400' : 'text-emerald-400';
+
+    html += `<tr class="${cls}">
+      <td class="py-3 px-5 text-sm ${isTotal ? 'text-white' : 'text-gray-200'}">${r.cost_item}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-yellow-400 font-bold">${r.budget_2026_fmt}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-400">${r.estimate_2025_fmt}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum ${varColor}">${r.variance_fmt}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum text-gray-500">${r.pct_of_total || 0}%</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div></div>`;
+  return html;
+}
+
+function buildGPLGeneration(items) {
+  if (!items.length) return '';
+
+  const months = items.filter(i => i.month !== 'Total 2026');
+  const total = items.find(i => i.month === 'Total 2026') || {};
+
+  let html = sectionHeader('Generation Plan 2026', total.total_mwh ? (total.total_mwh/1000).toFixed(0) + ' GWh' : '',
+    `<div class="flex gap-5 text-[12px] font-medium">
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-red-500"></span> HFO ${total.hfo_pct || 0}%</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-blue-500"></span> LFO ${total.lfo_pct || 0}%</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-yellow-400"></span> Solar ${total.solar_pct || 0}%</span>
+    </div>`);
+
+  // Bar chart
+  const maxMwh = Math.max(...months.map(m => m.total_mwh || 0));
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 p-6 mb-6">
+    <div class="flex items-end gap-2 h-48">`;
+
+  months.forEach(m => {
+    const h = maxMwh ? (m.total_mwh / maxMwh * 100) : 0;
+    const hfoPct = m.total_mwh ? (m.hfo_mwh / m.total_mwh * 100) : 0;
+    const lfoPct = m.total_mwh ? (m.lfo_mwh / m.total_mwh * 100) : 0;
+    const solPct = m.total_mwh ? (m.solar_mwh / m.total_mwh * 100) : 0;
+
+    html += `<div class="flex-1 flex flex-col items-center h-full group relative">
+      <div class="opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold text-gray-400 mb-1 tabnum">${(m.total_mwh||0).toLocaleString()}</div>
+      <div class="w-full flex-1 flex flex-col justify-end">
+        <div class="w-full rounded-t-md flex flex-col justify-end overflow-hidden" style="height:${h}%">
+          <div class="w-full bg-red-500/80" style="height:${hfoPct}%"></div>
+          <div class="w-full bg-blue-500/80" style="height:${lfoPct}%"></div>
+          <div class="w-full bg-yellow-400/80" style="height:${solPct}%"></div>
+        </div>
+      </div>
+      <div class="text-[11px] text-gray-500 font-medium mt-2">${m.month.replace('-26','')}</div>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+
+  // Table
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5">Month</th>
+      <th class="text-right py-4 px-4 text-red-400">HFO (MWh)</th>
+      <th class="text-right py-4 px-4 text-blue-400">LFO (MWh)</th>
+      <th class="text-right py-4 px-4 text-yellow-400">Solar (MWh)</th>
+      <th class="text-right py-4 px-4">Wind (MWh)</th>
+      <th class="text-right py-4 px-5 text-yellow-400 font-bold">Total (MWh)</th>
+      <th class="text-right py-4 px-4">HFO %</th>
+    </tr></thead><tbody>`;
+
+  items.forEach(r => {
+    const isTotal = r.month === 'Total 2026';
+    const cls = isTotal ? 'font-bold !bg-bg-accent' : '';
+    html += `<tr class="${cls}">
+      <td class="py-3 px-5 text-sm font-medium ${isTotal ? 'text-white' : 'text-gray-200'}">${r.month}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-red-400">${(r.hfo_mwh||0).toLocaleString()}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-blue-400">${(r.lfo_mwh||0).toLocaleString()}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-yellow-400">${(r.solar_mwh||0).toLocaleString()}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-500">${(r.wind_mwh||0).toLocaleString()}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum font-bold text-yellow-400">${(r.total_mwh||0).toLocaleString()}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-500">${r.hfo_pct||0}%</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function buildGPLAdmin(items) {
+  if (!items.length) return '';
+
+  let html = sectionHeader('Administration Expenses', `${items.length} items`);
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5">Expense Item</th>
+      <th class="text-right py-4 px-5 text-yellow-400">Budget 2026</th>
+      <th class="text-right py-4 px-5">Actual 2025</th>
+      <th class="text-right py-4 px-5">Change</th>
+    </tr></thead><tbody>`;
+
+  items.forEach(r => {
+    const chgColor = (r.change_amount || 0) > 0 ? 'text-red-400' : 'text-emerald-400';
+    html += `<tr>
+      <td class="py-3 px-5 text-sm text-gray-200">${r.expense_item}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum font-bold text-yellow-400">${r.budget_2026_fmt}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum text-gray-400">${r.actual_2025_fmt}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum ${chgColor}">${r.change_amount_fmt}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ═══ SHARED RENDER COMPONENTS ═══
+
+function buildAllocationsTable(items, sector, showSector = true) {
+  if (!items.length) return '<div class="text-sm text-gray-600 py-8">No allocations found</div>';
+
+  const colSpan = showSector ? 9 : 8;
+
+  let html = `<div class="rounded-2xl overflow-hidden" style="background: rgba(17,24,39,0.4); border: 1px solid rgba(55,65,81,0.25);">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+      <th class="text-left py-3.5 px-5">Line Item</th>
+      ${showSector ? '<th class="text-left py-3.5 px-4">Sector</th>' : ''}
+      <th class="text-left py-3.5 px-4">Agency</th>
+      <th class="text-left py-3.5 px-4">Type</th>
+      <th class="text-right py-3.5 px-4">Actual 2024</th>
+      <th class="text-right py-3.5 px-4">Budget 2025</th>
+      <th class="text-right py-3.5 px-4">Revised 2025</th>
+      <th class="text-right py-3.5 px-5 text-yellow-400/80">Budget 2026</th>
+      <th class="text-right py-3.5 px-4">Source</th>
+    </tr></thead><tbody>`;
+
+  items.forEach((i, idx) => {
+    const hasDocs = i.linked_docs && i.linked_docs.length > 0;
+    const rowId = `docrow_${idx}`;
+    const isTotal = i.expenditure_type === 'total';
+    const typeBg = isTotal ? 'font-bold !bg-bg-accent' : '';
+    const typeColor = isTotal ? 'text-white font-bold' :
+                      i.expenditure_type === 'current' ? 'text-blue-400' :
+                      i.expenditure_type === 'capital' ? 'text-yellow-400' : 'text-gray-400';
+
+    html += `<tr class="${typeBg}">
+      <td class="py-3 px-5">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium ${isTotal ? 'text-white' : 'text-gray-200'}">${i.line_item}</span>
+          ${hasDocs ? `<span class="doc-badge" onclick="toggleDocRow('${rowId}')">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            ${i.linked_docs.length} doc${i.linked_docs.length>1?'s':''}
+          </span>` : ''}
+          ${!isTotal ? `<span class="ai-badge" onclick="event.stopPropagation(); analyzeLineItem('${(i.agency_code||'').replace(/'/g,"\\'")}', '${(i.line_item||'').replace(/'/g,"\\'")}', ${i.budget_2026||0})">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            AI
+          </span>` : ''}
+        </div>
+        ${i.line_item_code ? `<div class="text-[11px] text-gray-600 mt-0.5">[${i.line_item_code}]</div>` : ''}
+        ${i.notes ? `<div class="text-[11px] text-gray-600 mt-0.5">${i.notes}</div>` : ''}
+      </td>
+      ${showSector ? `<td class="py-3 px-4">${sectorBadge(i.sector)}</td>` : ''}
+      <td class="py-3 px-4">${agencyLink(i.agency_code, i.agency_code, i.sector)}</td>
+      <td class="py-3 px-4 text-[12px] font-semibold ${typeColor}">${i.expenditure_type}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-500">${i.actual_2024_fmt || fmtAmt(i.actual_2024)}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-500">${i.budget_2025_fmt || fmtAmt(i.budget_2025)}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-400">${i.revised_2025_fmt || fmtAmt(i.revised_2025)}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum font-bold text-yellow-400">${i.budget_2026_fmt || fmtAmt(i.budget_2026)}${changeTag(i.budget_2026, i.revised_2025)}</td>
+      <td class="py-3 px-4 text-right text-[11px] text-gray-600 cursor-pointer hover:text-gray-400 font-medium"
+          onclick="navigate('page', {volume:${i.source_volume || 1}, page:${i.source_page || 1}})">${i.source || ''}</td>
+    </tr>`;
+
+    if (hasDocs) {
+      html += `<tr id="${rowId}" class="doc-expand-row">
+        <td colspan="${colSpan}" class="px-5 py-0">
+          <div class="bg-purple-900/8 border border-purple-500/15 rounded-xl p-4 my-3 ml-2">
+            <div class="text-[11px] font-bold text-purple-400 uppercase tracking-widest mb-3">Supporting Documents</div>
+            <div class="space-y-2">
+              ${i.linked_docs.map(d => `
+                <div class="flex items-center gap-4 cursor-pointer hover:bg-purple-500/8 rounded-lg p-3 -mx-1 transition"
+                     onclick="openDocument('${i.agency_code}', '${d.doc.replace(/'/g, "\\'")}')">
+                  <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-semibold text-purple-300">${d.doc}</div>
+                    <div class="text-[12px] text-gray-400 mt-0.5">${d.label}</div>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function buildProjectCards(items, sector) {
+  if (!items.length) return '<div class="text-sm text-gray-600 py-8">No capital projects found</div>';
+
+  let html = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">`;
+  items.forEach(p => {
+    const pct = p.total_project_cost > 0 ? ((p.spent_before_2026 / p.total_project_cost) * 100).toFixed(0) : 0;
+    const c = SECTOR_COLORS[p.sector] || '#6b7280';
+
+    html += `<div class="bg-bg-card rounded-2xl p-5 border border-gray-700/40 fade-in">
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            ${sectorDot(p.sector)}
+            <span class="text-base font-bold text-white">${p.project_title}</span>
+          </div>
+          <div class="text-sm text-gray-400 mt-1">
+            Ref #${p.ref_number} | ${p.region} | ${agencyLink(p.agency_code || p.executing_agency, p.executing_agency, p.sector)}
+          </div>
+        </div>
+        <span class="px-2.5 py-1 text-[11px] font-semibold rounded-lg ${p.status==='New'?'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20':'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}">${p.status}</span>
+      </div>
+      ${p.description ? `<p class="text-sm text-gray-400 mb-4 leading-relaxed">${p.description}</p>` : ''}
+      ${p.benefits ? `<p class="text-[12px] text-gray-500 mb-4 italic leading-relaxed">${p.benefits}</p>` : ''}
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div>
+          <div class="text-[11px] text-gray-500 font-medium">Total Cost</div>
+          <div class="text-base font-bold text-white tabnum">G$${(p.total_project_cost||0).toLocaleString()}M</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-gray-500 font-medium">Spent Pre-2026</div>
+          <div class="text-base text-gray-300 tabnum">G$${(p.spent_before_2026||0).toLocaleString()}M</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-yellow-500 font-medium">Budget 2026</div>
+          <div class="text-base font-bold text-yellow-400 tabnum">G$${(p.budget_2026||0).toLocaleString()}M</div>
+        </div>
+      </div>
+      <div class="w-full h-2 bg-gray-800/60 rounded-full overflow-hidden mb-2">
+        <div class="h-full rounded-full" style="width:${Math.min(pct,100)}%;background:${c}"></div>
+      </div>
+      <div class="flex justify-between text-[11px] text-gray-500 font-medium">
+        <span>${pct}% spent</span>
+        <span>${p.planned_start || '?'} — ${p.planned_end || '?'}</span>
+      </div>
+      ${p.foreign_financing_total > 0 ? `<div class="mt-3 pt-3 border-t border-gray-700/30 text-[12px] text-gray-500">
+        <span class="font-medium">Foreign:</span> G$${(p.foreign_financing_total||0).toLocaleString()}M (${p.foreign_source || 'N/A'})
+        | 2026: G$${(p.foreign_2026||0).toLocaleString()}M | GoG: G$${(p.central_govt_2026||0).toLocaleString()}M
+      </div>` : ''}
+      ${p.source_page ? `<div class="mt-2 text-[11px] text-gray-600 cursor-pointer hover:text-gray-400 font-medium" onclick="navigate('page', {volume:3, page:${p.source_page}})">Source: V3p${p.source_page}</div>` : ''}
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildIndicatorsTable(items) {
+  if (!items.length) return '<div class="text-sm text-gray-600 py-8">No indicators found</div>';
+
+  let html = `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5">Indicator</th>
+      <th class="text-left py-4 px-4">Programme</th>
+      <th class="text-right py-4 px-4">Target 2025</th>
+      <th class="text-right py-4 px-5 text-yellow-400">Target 2026</th>
+    </tr></thead><tbody>`;
+
+  items.forEach(i => {
+    html += `<tr>
+      <td class="py-3.5 px-5 text-sm text-gray-200">${i.indicator}</td>
+      <td class="py-3 px-4 text-[12px] text-gray-500">${i.programme_number || ''} ${i.programme || ''}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-400">${i.target_2025 || '—'}</td>
+      <td class="py-3 px-5 text-right text-sm tabnum font-bold text-yellow-400">${i.target_2026 || '—'}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function buildDocumentsPanel(items) {
+  if (!items.length) return '<div class="text-sm text-gray-600 py-8">No documents found</div>';
+
+  let html = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">`;
+  items.forEach(d => {
+    const snippet = (d.snippet || '').replace(/</g, '&lt;').replace(/\n/g, ' ').substring(0, 250);
+    const chunks = d.chunk_count || 1;
+    html += `<div class="bg-bg-card rounded-xl p-5 border border-gray-700/40 cursor-pointer hover:border-purple-500/30 transition-all group"
+                  onclick="openDocument('${d.agency}', '${(d.document_name || '').replace(/'/g, "\\'")}')">
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-500/20 transition">
+            <svg class="w-5 h-5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-gray-200 group-hover:text-white transition">${d.document_name}</div>
+            <span class="text-[11px] font-medium text-purple-400">${chunks} section${chunks>1?'s':''}</span>
+          </div>
+        </div>
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-purple-400 transition flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </div>
+      <p class="text-[12px] text-gray-500 leading-relaxed line-clamp-3">${snippet}${snippet.length >= 250 ? '...' : ''}</p>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildLoansTable(items) {
+  if (!items.length) return '<div class="text-sm text-gray-600 py-8">No loans found</div>';
+
+  const totalOutstanding = items.reduce((s, l) => s + (l.outstanding_usd || 0), 0);
+  const totalCommitted = items.reduce((s, l) => s + (l.max_committed_usd || 0), 0);
+
+  let html = `<div class="bg-bg-card rounded-2xl p-5 border border-gray-700/40 mb-6">
+    <div class="flex gap-10">
+      <div>
+        <div class="text-xs text-gray-500 font-medium mb-1">Total Committed</div>
+        <div class="text-2xl font-bold text-white tabnum">US$${(totalCommitted/1e6).toFixed(1)}M</div>
+      </div>
+      <div>
+        <div class="text-xs text-gray-500 font-medium mb-1">Total Outstanding</div>
+        <div class="text-2xl font-extrabold text-yellow-400 tabnum">US$${(totalOutstanding/1e6).toFixed(1)}M</div>
+      </div>
+    </div>
+  </div>`;
+
+  html += `<div class="bg-bg-card rounded-2xl border border-gray-700/40 overflow-hidden">
+  <div class="overflow-x-auto"><table class="data-table w-full">
+    <thead><tr class="text-[12px] text-gray-400 font-semibold uppercase tracking-wide">
+      <th class="text-left py-4 px-5">Loan Reference</th>
+      <th class="text-left py-4 px-4">Purpose</th>
+      <th class="text-right py-4 px-4">Committed (US$)</th>
+      <th class="text-right py-4 px-5 text-yellow-400">Outstanding (US$)</th>
+    </tr></thead><tbody>`;
+
+  items.forEach(l => {
+    const pct = l.max_committed_usd > 0 ? ((l.outstanding_usd / l.max_committed_usd) * 100).toFixed(0) : 0;
+    html += `<tr>
+      <td class="py-3.5 px-5 text-sm text-gray-200 font-semibold">${l.loan_ref || ''}</td>
+      <td class="py-3 px-4 text-sm text-gray-400">${l.purpose || ''}</td>
+      <td class="py-3 px-4 text-right text-sm tabnum text-gray-400">US$${(l.max_committed_usd||0).toLocaleString()}</td>
+      <td class="py-3 px-5 text-right">
+        <span class="text-sm tabnum font-bold text-yellow-400">US$${(l.outstanding_usd||0).toLocaleString()}</span>
+        <span class="text-[11px] text-gray-500 ml-2 font-medium">(${pct}%)</span>
+      </td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ═══ SEARCH RESULT RENDERERS ═══
+function renderAllocations(items) {
+  const el = document.getElementById('allocationsSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+  el.innerHTML = sectionHeader('Budget Allocations', `${items.length} items`) + buildAllocationsTable(items, null, true);
+}
+
+function renderProjects(items) {
+  const el = document.getElementById('projectsSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+  el.innerHTML = sectionHeader('Capital Projects', `${items.length} projects`) + buildProjectCards(items);
+}
+
+function renderIndicators(items) {
+  const el = document.getElementById('indicatorsSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+  el.innerHTML = sectionHeader('Performance Indicators', `${items.length} KPIs`) + buildIndicatorsTable(items);
+}
+
+function renderLoans(items) {
+  const el = document.getElementById('loansSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+  el.innerHTML = sectionHeader('GPL Outstanding Loans', null) + buildLoansTable(items);
+}
+
+function renderDocuments(items) {
+  const el = document.getElementById('documentsSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+
+  const grouped = {};
+  items.forEach(d => {
+    const key = `${d.agency}::${d.document_name}`;
+    if (!grouped[key]) {
+      grouped[key] = { agency: d.agency, document_name: d.document_name, snippet: d.snippet, chunk_count: 1 };
+    } else {
+      grouped[key].chunk_count++;
+    }
+  });
+  const groupedList = Object.values(grouped);
+
+  el.innerHTML = sectionHeader('Agency Documents', `${items.length} matches in ${groupedList.length} documents`) + buildDocumentsPanel(groupedList);
+}
+
+function renderRawPages(items) {
+  const el = document.getElementById('rawPagesSection');
+  if (!items.length) { el.innerHTML = ''; return; }
+
+  let html = sectionHeader('Raw Budget Pages', `${items.length} pages`);
+  html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
+  items.forEach(p => {
+    const snippet = (p.snippet || '').replace(/\n/g, ' ').substring(0, 200);
+    html += `<div class="bg-bg-card rounded-xl p-4 border border-gray-700/40 cursor-pointer hover:border-gray-600 transition" onclick="navigate('page', {volume:${p.volume}, page:${p.page}})">
+      <div class="text-sm font-semibold text-gray-300 mb-1.5">V${p.volume}p${p.page}</div>
+      <p class="text-[12px] text-gray-500 leading-relaxed line-clamp-3">${snippet}...</p>
+    </div>`;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// ═══ RAW PAGE VIEWER ═══
+async function loadRawPage(vol, pg) {
+  const el = document.getElementById('pageView');
+  el.innerHTML = `<div class="text-center py-16 text-gray-600">Loading V${vol}p${pg}...</div>`;
+  try {
+    const res = await fetch(`/api/page/${vol}/${pg}`);
+    const data = await res.json();
+    if (data.content) {
+      el.innerHTML = `
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-white">Volume ${vol}, Page ${pg}</h2>
+          <div class="flex gap-2">
+            ${pg > 1 ? `<button class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-700/50 text-gray-300 hover:bg-bg-hover transition" onclick="navigate('page', {volume:${vol}, page:${pg-1}})">Prev</button>` : ''}
+            <button class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-700/50 text-gray-300 hover:bg-bg-hover transition" onclick="navigate('page', {volume:${vol}, page:${pg+1}})">Next</button>
+          </div>
+        </div>
+        <div class="bg-bg-card rounded-2xl p-8 border border-gray-700/40">
+          <pre class="text-sm text-gray-300 whitespace-pre-wrap leading-relaxed font-mono">${data.content.replace(/</g,'&lt;')}</pre>
+        </div>`;
+    } else {
+      el.innerHTML = `<div class="text-center py-16 text-gray-600">Page not found</div>`;
+    }
+  } catch(e) {
+    el.innerHTML = `<div class="text-center py-16 text-red-400">Error loading page</div>`;
+  }
+}
+
+// ═══ DOCUMENT VIEWER ═══
+function toggleDocRow(rowId) {
+  const row = document.getElementById(rowId);
+  if (row) row.classList.toggle('open');
+}
+
+async function openDocument(agency, docName) {
+  const panel = document.getElementById('docPanel');
+  const overlay = document.getElementById('docOverlay');
+  const titleEl = document.getElementById('docPanelTitle');
+  const agencyEl = document.getElementById('docPanelAgency');
+  const sectionsEl = document.getElementById('docPanelSections');
+  const contentEl = document.getElementById('docPanelContent');
+
+  titleEl.textContent = docName;
+  agencyEl.textContent = agency;
+  sectionsEl.textContent = 'Loading...';
+  contentEl.innerHTML = `<div class="text-center py-16 text-gray-600">Loading document...</div>`;
+  panel.classList.add('open');
+  overlay.classList.add('open');
+
+  try {
+    const res = await fetch(`/api/document/${encodeURIComponent(agency)}/${encodeURIComponent(docName)}`);
+    const data = await res.json();
+
+    if (data.error) {
+      contentEl.innerHTML = `<div class="text-center py-16 text-red-400">${data.error}</div>`;
+      return;
+    }
+
+    sectionsEl.textContent = `${data.total_sections} section${data.total_sections > 1 ? 's' : ''}`;
+
+    let html = '';
+    data.sections.forEach((sec, idx) => {
+      const content = (sec.content || '').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+      html += `<div class="bg-bg-card rounded-xl p-5 border border-gray-700/40">
+        <div class="flex items-center gap-3 mb-3 pb-2 border-b border-gray-700/30">
+          <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Section ${idx + 1}</span>
+          ${sec.page ? `<span class="text-[11px] text-gray-600">Page ${sec.page}</span>` : ''}
+        </div>
+        <div class="text-sm text-gray-300 leading-relaxed">${content}</div>
+      </div>`;
+    });
+
+    contentEl.innerHTML = html;
+  } catch(e) {
+    contentEl.innerHTML = `<div class="text-center py-16 text-red-400">Error loading document</div>`;
+    console.error(e);
+  }
+}
+
+function closeDocPanel() {
+  document.getElementById('docPanel').classList.remove('open');
+  document.getElementById('docOverlay').classList.remove('open');
+}
+
+// ═══ BRIEFING MODE ═══
+function toggleBriefing() {
+  briefingMode = !briefingMode;
+  const btn = document.getElementById('briefingBtn');
+  if (briefingMode) {
+    btn.style.background = 'linear-gradient(135deg, #6366f1, #8b5cf6)';
+    btn.style.color = 'white';
+    btn.style.borderColor = 'transparent';
+    btn.style.boxShadow = '0 4px 12px rgba(99,102,241,0.3)';
+    btn.textContent = 'EXIT BRIEFING';
+  } else {
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+    btn.style.boxShadow = '';
+    btn.textContent = 'Briefing Mode';
+  }
+}
+
+// ═══ AI ANALYSIS ═══
+function simpleMarkdown(text) {
+  // Section classifier
+  const sectionClass = (title) => {
+    const t = title.toLowerCase();
+    if (t.includes('executive') || t.includes('summary')) return 'executive';
+    if (t.includes('number')) return 'numbers';
+    if (t.includes('question') || t.includes('rebuttal') || t.includes('q&a') || t.includes('anticipated')) return 'qa';
+    if (t.includes('justification')) return 'justifications';
+    return '';
+  };
+  const sectionIcon = (cls) => {
+    if (cls === 'executive') return '<svg style="width:12px;height:12px;flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>';
+    if (cls === 'numbers') return '<svg style="width:12px;height:12px;flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>';
+    if (cls === 'qa') return '<svg style="width:12px;height:12px;flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+    if (cls === 'justifications') return '<svg style="width:12px;height:12px;flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+    return '';
+  };
+
+  // Escape HTML
+  let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Split by ## headings into sections
+  const parts = safe.split(/^## /gm);
+  const sections = [];
+
+  // First part (before any ##) — usually empty or leading text
+  if (parts[0].trim()) {
+    sections.push({ title: '', body: parts[0].trim(), cls: '' });
+  }
+
+  for (let i = 1; i < parts.length; i++) {
+    const nlIdx = parts[i].indexOf('\n');
+    const title = nlIdx > -1 ? parts[i].substring(0, nlIdx).trim() : parts[i].trim();
+    const body = nlIdx > -1 ? parts[i].substring(nlIdx + 1).trim() : '';
+    const cls = sectionClass(title);
+    sections.push({ title, body, cls });
+  }
+
+  // Render inline markdown
+  function renderInline(t) {
+    return t
+      .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      // Money highlights
+      .replace(/G\$[\d,.]+[BMK]?\b/g, '<span class="ai-money">$&</span>')
+      // Page refs
+      .replace(/\(V\d+p\d+\)/g, '<span class="ai-ref">$&</span>');
+  }
+
+  // Render a markdown table
+  function renderTable(lines) {
+    const rows = lines.filter(l => l.trim() && !l.trim().match(/^\|[-:\s|]+\|$/));
+    if (rows.length < 1) return '';
+    let h = '<table class="ai-table">';
+    rows.forEach((row, idx) => {
+      const cells = row.split('|').map(c => c.trim()).filter(c => c);
+      const tag = idx === 0 ? 'th' : 'td';
+      h += '<tr>' + cells.map(c => `<${tag}>${renderInline(c)}</${tag}>`).join('') + '</tr>';
+    });
+    return h + '</table>';
+  }
+
+  // Render body block (handles tables, lists, Q&A, paragraphs)
+  function renderBody(body, cls) {
+    const lines = body.split('\n');
+    let html = '';
+    let i = 0;
+    let inList = false;
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Horizontal rule — skip
+      if (line.trim() === '---') { i++; continue; }
+
+      // Table detection
+      if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+        const tableLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          tableLines.push(lines[i]);
+          i++;
+        }
+        html += renderTable(tableLines);
+        continue;
+      }
+
+      // Q&A detection — bold Q: followed by bold A:
+      if (cls === 'qa' && line.trim().match(/^\*\*Q[:\.]?/i)) {
+        // Collect Q lines until we hit A
+        let qText = line;
+        i++;
+        while (i < lines.length && !lines[i].trim().match(/^\*\*A[:\.]?/i) && lines[i].trim() !== '') {
+          qText += ' ' + lines[i].trim();
+          i++;
+        }
+        // Collect A lines
+        let aText = '';
+        if (i < lines.length && lines[i].trim().match(/^\*\*A[:\.]?/i)) {
+          aText = lines[i];
+          i++;
+          while (i < lines.length && lines[i].trim() !== '' && !lines[i].trim().match(/^\*\*Q[:\.]?/i)) {
+            aText += ' ' + lines[i].trim();
+            i++;
+          }
+        }
+        html += `<div class="ai-qa"><div class="ai-qa-q">${renderInline(qText)}</div>`;
+        if (aText) html += `<div class="ai-qa-a">${renderInline(aText)}</div>`;
+        html += '</div>';
+        continue;
+      }
+
+      // List items
+      if (line.trim().match(/^[*\-] /)) {
+        if (!inList) { html += '<ul>'; inList = true; }
+        html += `<li>${renderInline(line.trim().replace(/^[*\-] /, ''))}</li>`;
+        i++; continue;
+      }
+      if (line.trim().match(/^\d+\. /)) {
+        if (!inList) { html += '<ul>'; inList = true; }
+        html += `<li>${renderInline(line.trim().replace(/^\d+\. /, ''))}</li>`;
+        i++; continue;
+      }
+
+      // Close list if open
+      if (inList) { html += '</ul>'; inList = false; }
+
+      // ### sub-heading
+      if (line.trim().match(/^### /)) {
+        html += `<div style="font-size:0.82rem;font-weight:600;color:#d1d5db;margin:0.8rem 0 0.3rem;">${renderInline(line.trim().replace(/^### /, ''))}</div>`;
+        i++; continue;
+      }
+
+      // Empty line
+      if (line.trim() === '') { i++; continue; }
+
+      // Regular paragraph
+      html += `<p>${renderInline(line)}</p>`;
+      i++;
+    }
+    if (inList) html += '</ul>';
+    return html;
+  }
+
+  // Build final output
+  if (sections.length === 0) {
+    return `<div class="ai-section">${renderBody(safe, '')}</div>`;
+  }
+
+  let output = '';
+  for (const sec of sections) {
+    if (!sec.title && !sec.body) continue;
+    const cls = sec.cls;
+    output += `<div class="ai-section ${cls}">`;
+    if (sec.title) {
+      output += `<div class="ai-section-label">${sectionIcon(cls)}${sec.title}</div>`;
+    }
+    output += renderBody(sec.body, cls);
+    output += '</div>';
+  }
+  return output;
+}
+
+async function analyzeLineItem(agencyCode, lineItem, budget2026, question) {
+  const panel = document.getElementById('aiPanel');
+  const overlay = document.getElementById('aiOverlay');
+  const titleEl = document.getElementById('aiPanelTitle');
+  const agencyEl = document.getElementById('aiPanelAgency');
+  const contentEl = document.getElementById('aiPanelContent');
+  const followUp = document.getElementById('aiFollowUp');
+
+  // Store context for follow-ups
+  currentAIContext = { agency_code: agencyCode, line_item: lineItem, budget_2026: budget2026 };
+
+  titleEl.textContent = lineItem;
+  agencyEl.textContent = agencyCode;
+  contentEl.innerHTML = `<div class="flex flex-col items-center gap-5 py-24 justify-center">
+    <div class="w-8 h-8 rounded-full border-2 border-transparent border-t-indigo-400 animate-spin"></div>
+    <div class="text-center">
+      <div class="text-[13px] text-gray-300 font-medium">Preparing defence brief</div>
+      <div class="text-[11px] text-gray-600 mt-1.5">Synthesizing budget data, documents & evidence...</div>
+    </div>
+  </div>`;
+  followUp.classList.add('hidden');
+  panel.classList.add('open');
+  overlay.classList.add('open');
+
+  // Abort any previous stream
+  if (aiAbortController) aiAbortController.abort();
+  aiAbortController = new AbortController();
+
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ agency_code: agencyCode, line_item: lineItem, budget_2026: budget2026, question: question || '' }),
+      signal: aiAbortController.signal
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      contentEl.innerHTML = `<div class="text-red-400 py-8 text-center">${err.error || 'Analysis failed'}</div>`;
+      return;
+    }
+
+    let fullText = '';
+    contentEl.innerHTML = '';
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value, { stream: true });
+      const lines = chunk.split('\n');
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.error) {
+            contentEl.innerHTML = `<div class="text-red-400 py-8 text-center">${data.error}</div>`;
+            return;
+          }
+          if (data.done) {
+            contentEl.innerHTML = simpleMarkdown(fullText);
+            followUp.classList.remove('hidden');
+            return;
+          }
+          if (data.text) {
+            fullText += data.text;
+            contentEl.innerHTML = simpleMarkdown(fullText) + '<span class="ai-cursor"></span>';
+            // Auto-scroll to bottom
+            contentEl.scrollTop = contentEl.scrollHeight;
+          }
+        } catch(e) { /* skip malformed lines */ }
+      }
+    }
+
+    // Stream ended without done signal
+    if (fullText) {
+      contentEl.innerHTML = simpleMarkdown(fullText);
+      followUp.classList.remove('hidden');
+    }
+  } catch(e) {
+    if (e.name !== 'AbortError') {
+      contentEl.innerHTML = `<div class="text-red-400 py-8 text-center">Error: ${e.message}</div>`;
+    }
+  }
+}
+
+function sendAIFollowUp() {
+  const input = document.getElementById('aiFollowUpInput');
+  const question = input.value.trim();
+  if (!question || !currentAIContext.agency_code) return;
+  input.value = '';
+  analyzeLineItem(currentAIContext.agency_code, currentAIContext.line_item, currentAIContext.budget_2026, question);
+}
+
+function closeAIPanel() {
+  if (aiAbortController) aiAbortController.abort();
+  document.getElementById('aiPanel').classList.remove('open');
+  document.getElementById('aiOverlay').classList.remove('open');
+}
+
+// ═══ ASK AI CHAT ═══
+function toggleAskAI() {
+  document.getElementById('askAIPanel').classList.toggle('open');
+  const input = document.getElementById('askAIInput');
+  if (document.getElementById('askAIPanel').classList.contains('open')) {
+    setTimeout(() => input.focus(), 100);
+  }
+}
+
+async function submitAskAI() {
+  const input = document.getElementById('askAIInput');
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = '';
+
+  const msgs = document.getElementById('askAIMessages');
+
+  // Add user message
+  msgs.innerHTML += `<div class="flex justify-end"><div class="rounded-2xl rounded-br-md px-4 py-2.5 max-w-[85%]" style="background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.12);">
+    <div class="text-[13px] text-gray-200">${question.replace(/</g,'&lt;')}</div>
+  </div></div>`;
+
+  // Add AI response placeholder
+  const respId = 'askResp_' + Date.now();
+  msgs.innerHTML += `<div class="flex justify-start"><div id="${respId}" class="rounded-2xl rounded-bl-md px-4 py-2.5 max-w-[85%] ai-content" style="background: rgba(17,24,39,0.5); border: 1px solid rgba(55,65,81,0.25);">
+    <div class="flex items-center gap-2">
+      <div class="w-3.5 h-3.5 border-2 border-indigo-500/60 border-t-indigo-400 rounded-full animate-spin"></div>
+      <span class="text-[11px] text-gray-500">Thinking...</span>
+    </div>
+  </div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Abort any previous
+  if (aiAbortController) aiAbortController.abort();
+  aiAbortController = new AbortController();
+
+  try {
+    const res = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }),
+      signal: aiAbortController.signal
+    });
+
+    const respEl = document.getElementById(respId);
+    if (!res.ok) {
+      const err = await res.json();
+      respEl.innerHTML = `<div class="text-red-400 text-sm">${err.error || 'Error'}</div>`;
+      return;
+    }
+
+    let fullText = '';
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value, { stream: true });
+      const lines = chunk.split('\n');
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.error) {
+            respEl.innerHTML = `<div class="text-red-400 text-sm">${data.error}</div>`;
+            return;
+          }
+          if (data.done) {
+            respEl.innerHTML = `<div class="text-sm">${simpleMarkdown(fullText)}</div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+            return;
+          }
+          if (data.text) {
+            fullText += data.text;
+            respEl.innerHTML = `<div class="text-sm">${simpleMarkdown(fullText)}<span class="ai-cursor"></span></div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+          }
+        } catch(e) { /* skip */ }
+      }
+    }
+
+    if (fullText) {
+      respEl.innerHTML = `<div class="text-sm">${simpleMarkdown(fullText)}</div>`;
+    }
+  } catch(e) {
+    if (e.name !== 'AbortError') {
+      const respEl = document.getElementById(respId);
+      if (respEl) respEl.innerHTML = `<div class="text-red-400 text-sm">Error: ${e.message}</div>`;
+    }
+  }
+}
+</script>
+</body>
+</html>
